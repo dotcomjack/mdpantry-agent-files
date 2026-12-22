@@ -8,5 +8,6 @@
     "email": "jack@dotcomjack.com"
   },
   "homepage": "https://mdpantry.com",
-  "license": "MIT"
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png"
 }
