@@ -1,0 +1,12 @@
+{
+  "name": "mdpantry-agent-files",
+  "displayName": "mdpantry agent files",
+  "version": "1.0.0",
+  "description": "Writes or checks AGENTS.md, CLAUDE.md and other agent instruction files from your repository's own files. Nothing is fetched or sent.",
+  "author": {
+    "name": "DotcomJack",
+    "email": "jack@dotcomjack.com"
+  },
+  "homepage": "https://mdpantry.com",
+  "license": "MIT"
+}
