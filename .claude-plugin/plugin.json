@@ -2,7 +2,7 @@
   "name": "mdpantry-agent-files",
   "displayName": "mdpantry agent files",
   "version": "1.0.0",
-  "description": "Writes or checks AGENTS.md, CLAUDE.md and other agent instruction files from your repository's own files. Saves only after your yes. Nothing is fetched or sent.",
+  "description": "Writes or checks AGENTS.md, CLAUDE.md and other agent instruction files from your repository's own files and your answers. Saves only after your yes. The plugin itself fetches and sends nothing.",
   "author": {
     "name": "DotcomJack",
     "email": "jack@dotcomjack.com"
