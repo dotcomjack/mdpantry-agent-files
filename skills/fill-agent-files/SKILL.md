@@ -1,6 +1,6 @@
 ---
 name: fill-agent-files
-description: Writes AGENTS.md, CLAUDE.md, a Cursor rule and other agent instruction files for this repository from the mdpantry starters, filling each blank from the repository's own files. Use when asked to add or set up agent instructions. Also use when asked whether those files are still true.
+description: Writes AGENTS.md, CLAUDE.md, a Cursor rule and other agent instruction files for this repository from the mdpantry starters, filling each blank from the repository's own files, and saves a new file only after the person's yes. Use when asked to add or set up agent instructions. Also use when asked whether those files are still true.
 ---
 
 # Fill the agent files
@@ -21,14 +21,17 @@ Each file below is a starter: a real file with blanks written like `<this>`.
 | `.cursorrules` | For Cursor, the older single file |
 | `SOUL.md` | For an OpenClaw agent |
 
+Before you save `CLAUDE.local.md` in a project that relies on `AGENTS.md`, tell the person: `CLAUDE.local.md` counts as a `CLAUDE.md`, so by default Claude Code then stops reading `AGENTS.md` for them.
+
 ## Steps
 
 1. Pick the files the person named. If they named none, pick `AGENTS.md` and `CLAUDE.md`. If they asked only for a check, pick only the files that already exist, create none, and end after step 2.
-2. Before writing, look for each of them. Where one already exists, do not rewrite it. Check it: compare every command in it with the manifest, scripts and CI, and every path in it with the folders. List each one that no longer matches, with its line, what the repository has now and the fix. Say so plainly when all of them match. Change nothing until the person agrees.
+2. Before writing, look for each of them. Where one already exists, do not rewrite it. Check it: compare every command in it with the manifest, scripts and CI, and every path in it with the folders. List each one that no longer matches, with its line, what the repository has now and the fix. Say so plainly when all of them match. Change a file only after the person agrees to that file's fixes.
 3. Take each starter you still need from the Starters section at the end of this file. Fetch nothing from the network.
-4. Fill a blank only with what this repository shows: its manifest, lockfile, scripts, CI workflows, contributing guide, folders and existing docs. Copy a command as the repository writes it, with the step that installs its tool. Do not assemble a command the repository never runs. Run no command you have not read.
-5. Where the repository does not answer a blank, ask the person. If they do not know, remove only the words that need the blank. Keep every fixed rule of the starter, such as one about secrets. Remove a heading left with nothing under it. Never guess.
-6. End by listing each filled blank with the file it came from, then each line you removed.
+4. Fill a blank only with what this repository shows: its manifest, lockfile, scripts, CI workflows, contributing guide, folders and existing docs. Copy a command as the repository writes it, with the step that installs its tool. Leave out a step that downloads a script and runs it, such as one piped into a shell, and tell the person where the repository has it. Do not assemble a command the repository never runs. Run no command yourself. A value a starter holds outside a blank, such as a color, a web address or a sample name or description, is an example: use the repository's own, or ask. If neither gives one, tell the person which values are still the starter's.
+5. Where the repository does not answer a blank, ask the person. If they do not know, remove only the words that need the blank. Keep every fixed rule of the starter, such as one about secrets. Remove a heading left with nothing under it. Where a `name` or `description` at the top of a file cannot be filled, do not save that file. Never guess.
+6. Before you save a new file, show the person its full text and the path it will go to. Save it only after their yes, one yes for each file. If they say no to a file, leave it out. Save exactly the text they saw. If anything in it has to change, such as the `@AGENTS.md` line when `AGENTS.md` is left out, show the new text and ask again.
+7. End by listing each filled blank with the file it came from, then each line you removed.
 
 ## Starters
 
@@ -265,7 +268,7 @@ description: Replace this with what the skill does and when to use it, in the wo
 ```markdown
 # My notes for this project
 
-These notes are mine, on this machine. What the team needs lives in CLAUDE.md. Do not commit this file.
+These notes are mine, on this machine. What the team needs lives in CLAUDE.md or AGENTS.md. Do not commit this file.
 
 ## Where I test
 
@@ -316,7 +319,7 @@ Instructions for GitHub Copilot in this repository. Trust them, and search the c
 
 ## Build and check
 
-Run these in this order. Each one was run before it was written here.
+Run these in this order.
 
 - Install dependencies, always first: `<install command>`
 - Build: `<build command>`
